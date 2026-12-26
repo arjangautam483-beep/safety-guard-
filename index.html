@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldNepal — Digital Safety &amp; Cyber Defense Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson-deep: #2b070d;
+      --crimson-mid: #4a0e17;
+      --crimson-accent: #d62839;
+      --green-dim: #0d2b1d;
+      --green-mid: #123524;
+      --green-accent: #2d936c;
+      --text-main: #f4f7f5;
+      --text-muted: #c7d5ce;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(214, 40, 57, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(45, 147, 108, 0.22), transparent 44%),
+        linear-gradient(155deg, #1b0509 0%, #0d2b1d 48%, #26070d 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(43, 7, 13, 0.82), rgba(13, 43, 29, 0.82));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(199, 213, 206, 0.16);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    .glass-crimson {
+      background: linear-gradient(145deg, rgba(74, 14, 23, 0.78), rgba(43, 7, 13, 0.88));
+      border: 1px solid rgba(214, 40, 57, 0.35);
+    }
+
+    .glass-green {
+      background: linear-gradient(145deg, rgba(18, 53, 36, 0.78), rgba(13, 43, 29, 0.9));
+      border: 1px solid rgba(45, 147, 108, 0.35);
+    }
+
+    .sos-pulse {
+      animation: sosPulse 2.1s infinite;
+    }
+
+    @keyframes sosPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(214, 40, 57, 0.65); }
+      50% { box-shadow: 0 0 0 12px rgba(214, 40, 57, 0); }
+    }
+
+    .incident-card input:checked + .incident-surface {
+      border-color: #d62839;
+      background: linear-gradient(145deg, rgba(110, 18, 30, 0.85), rgba(18, 53, 36, 0.78));
+      box-shadow: 0 0 0 1px rgba(214, 40, 57, 0.6), 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d62839] selection:text-white">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#140609]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2d936c]/60 bg-[#0d2b1d] text-[#2d936c]">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V7l7-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8 3.4-3.6" />
+          </svg>
+        </div>
+        <div>
+          <span class="block text-base font-extrabold tracking-tight text-white sm:text-lg">ShieldNepal</span>
+          <span class="block text-[11px] font-medium text-[#c7d5ce]">Digital Safety &amp; Cyber Defense Portal</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-5 text-sm font-medium text-[#c7d5ce] lg:flex">
+        <a href="#prevention" class="transition hover:text-white">Prevention</a>
+        <a href="#incidents" class="transition hover:text-white">Incident Selector</a>
+        <a href="#otp-guard" class="transition hover:text-white">OTP Guard</a>
+        <a href="#report-tracker" class="transition hover:text-white">Report &amp; Tracker</a>
+        <a href="#contacts" class="transition hover:text-white">Contacts</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#report-tracker" class="rounded-xl border border-[#2d936c]/50 bg-[#123524] px-3.5 py-2 text-xs font-semibold text-[#f4f7f5] transition hover:bg-[#1a4b33] sm:text-sm">
+          File Report
+        </a>
+        <button
+          type="button"
+          onclick="openSosModal()"
+          class="sos-pulse flex items-center gap-2 rounded-xl border border-red-300/40 bg-[#d62839] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#b51d2c] sm:text-sm"
+        >
+          <span class="h-2 w-2 rounded-full bg-white"></span>
+          SOS Alert
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Message Banner -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-[#2d936c]/60 bg-[#0d2b1d]/95 px-4 py-3 text-sm text-[#f4f7f5] shadow-2xl backdrop-blur-md">
+    <div class="flex items-start gap-3">
+      <span id="toast-dot" class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#2d936c]"></span>
+      <p id="toast-text" class="leading-snug"></p>
+    </div>
+  </div>
+
+  <main id="top" class="mx-auto max-w-7xl space-y-14 px-4 py-8 sm:px-6 sm:py-12">
+    <!-- Hero & Overview -->
+    <section class="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-10">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-5 lg:col-span-7">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#2d936c]/45 bg-[#123524]/80 px-3.5 py-1.5 text-xs font-semibold text-[#c7d5ce]">
+            <span class="h-2 w-2 rounded-full bg-[#2d936c]"></span>
+            Aligned with Nepal’s Electronic Transactions Act, 2063 (2008)
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+            Defend Your Data, Stop Scams &amp; Protect Nepal’s Cyberspace
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-[#c7d5ce] sm:text-lg">
+            Practical protection against phishing, fake OTPs, financial fraud, cyberbullying, and non-consensual sexual content—complete with guided evidence checklists, a Nepal Police Cyber Bureau report drafter, local status tracking, and instant SOS dispatch.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#incidents" class="rounded-xl bg-[#d62839] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#b81f2e]">
+              Select What You’re Suffering From
+            </a>
+            <a href="#otp-guard" class="rounded-xl border border-[#2d936c]/60 bg-[#123524] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#194831]">
+              Test Suspicious OTP / SMS
+            </a>
+            <button type="button" onclick="openSosModal()" class="rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
+              Trigger Emergency SOS
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-3.5 sm:grid-cols-2 lg:col-span-5">
+          <div class="glass-crimson rounded-2xl p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-red-200">Emergency Police</p>
+            <p class="mt-1 text-2xl font-extrabold text-white">100</p>
+            <p class="mt-1 text-xs text-[#e5c5ca]">24/7 Nepal Police emergency response</p>
+          </div>
+          <div class="glass-green rounded-2xl p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Cyber Bureau 24/7 Duty</p>
+            <p class="mt-1 text-lg font-extrabold text-white">+977 9851286770</p>
+            <p class="mt-1 text-xs text-[#c7d5ce]">Bhotahity, Kathmandu</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-4 sm:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#c7d5ce]">Cyber Bureau Hotline &amp; Email</p>
+                <p class="mt-1 text-base font-bold text-white">01-5319044 &bull; cyberbureau@nepalpolice.gov.np</p>
+              </div>
+              <button type="button" onclick="copyText('cyberbureau@nepalpolice.gov.np', 'Copied Cyber Bureau email.')" class="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20">
+                Copy Email
+              </button>
+            </div>
+            <p class="mt-2 text-xs text-[#c7d5ce]">
+              Extensions: <strong class="text-white">100</strong> General &bull; <strong class="text-white">108</strong> Fraud &bull; <strong class="text-white">109</strong> Registration &bull; <strong class="text-white">111</strong> Case &bull; <strong class="text-white">112</strong> Hacked/Fake ID &bull; <strong class="text-white">114</strong> Email follow-up
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prevention & Impact Cards -->
+    <section id="prevention" class="space-y-6">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#2d936c]">Core Pillars</span>
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Prevention, Impact &amp; National Defense</h2>
+        </div>
+        <p class="max-w-xl text-sm text-[#c7d5ce]">
+          Everyday habits and coordinated reporting protect individuals, families, digital wallets, and Nepal’s national infrastructure.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Card 1 -->
+        <article class="glass-green flex flex-col justify-between rounded-3xl p-6">
+          <div class="space-y-3">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2d936c]/20 text-emerald-300">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">Personal Data &amp; Scam Protection</h3>
+            <p class="text-sm leading-relaxed text-[#c7d5ce]">
+              Enable authenticator-based 2FA on email, banking, and social accounts. Never share <strong class="text-white">eSewa, Khalti, ConnectIPS, or bank OTPs</strong>—even with callers claiming to be support or police.
+            </p>
+            <ul class="space-y-1.5 pt-1 text-xs text-[#dce8e2]">
+              <li>&bull; Verify domains before logging in; ignore shortened SMS links.</li>
+              <li>&bull; Lock SIM cards with a carrier PIN to block SIM-swap fraud.</li>
+              <li>&bull; Use unique passphrases managed by a password manager.</li>
+            </ul>
+          </div>
+          <div class="mt-5 border-t border-white/10 pt-3 text-xs font-semibold text-emerald-300">
+            Target: Zero OTP &amp; credential leaks
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="glass-crimson flex flex-col justify-between rounded-3xl p-6">
+          <div class="space-y-3">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#d62839]/25 text-red-200">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">Disadvantages of Cyberbullying &amp; Harassment</h3>
+            <p class="text-sm leading-relaxed text-[#e8d5d8]">
+              Online abuse leaves lasting real-world harm far beyond a deleted post or fake account:
+            </p>
+            <ul class="space-y-1.5 pt-1 text-xs text-[#f2dfe2]">
+              <li>&bull; <strong class="text-white">Psychological distress:</strong> Anxiety, sleep loss, panic, and depression.</li>
+              <li>&bull; <strong class="text-white">Social isolation:</strong> Withdrawal from family, peers, and community life.</li>
+              <li>&bull; <strong class="text-white">Reputation &amp; career harm:</strong> Doxxing, forged media, and lost opportunities.</li>
+              <li>&bull; <strong class="text-white">Legal consequences:</strong> Criminal liability for perpetrators under Nepali law.</li>
+            </ul>
+          </div>
+          <div class="mt-5 border-t border-white/10 pt-3 text-xs font-semibold text-red-200">
+            Action: Preserve evidence, block, and report
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="glass-panel flex flex-col justify-between rounded-3xl p-6">
+          <div class="space-y-3">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">Protecting Nepal from Cyber Crime</h3>
+            <p class="text-sm leading-relaxed text-[#c7d5ce]">
+              National cyber resilience depends on rapid reporting, accurate metadata, and lawful coordination between citizens, ISPs, telecoms, and Nepal Police.
+            </p>
+            <ul class="space-y-1.5 pt-1 text-xs text-[#dce8e2]">
+              <li>&bull; Keep exact URLs, timestamps, and headers for ISP/IP tracing.</li>
+              <li>&bull; Report cross-border extortion &amp; CSAM/NCII immediately.</li>
+              <li>&bull; Educate elders and students on Nepali-language smishing lures.</li>
+            </ul>
+          </div>
+          <div class="mt-5 border-t border-white/10 pt-3 text-xs font-semibold text-emerald-300">
+            Goal: Faster takedowns &amp; accountability
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Incident Selector -->
+    <section id="incidents" class="glass-panel space-y-6 rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-2 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#d62839]">Step 1 &bull; Guided Triage</span>
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">What Are You Suffering From?</h2>
+        </div>
+        <p class="text-sm text-[#c7d5ce]">
+          Choose an option below to view immediate guidance, required evidence, and auto-fill the Cyber Bureau report builder.
+        </p>
+      </div>
+
+      <div id="incident-options" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label="Incident Type">
+        <!-- Populated via JS for clean accessibility and state sync -->
+      </div>
+
+      <div id="incident-guidance" class="grid gap-6 rounded-2xl border border-white/15 bg-[#0c1a14]/80 p-5 lg:grid-cols-12">
+        <div class="space-y-3 lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="guidance-badge" class="rounded-full bg-[#d62839]/25 px-3 py-1 text-xs font-bold text-red-200">HIGH PRIORITY</span>
+            <h3 id="guidance-title" class="text-xl font-bold text-white"></h3>
+          </div>
+          <p id="guidance-summary" class="text-sm leading-relaxed text-[#c7d5ce]"></p>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Immediate Safe Actions</h4>
+            <ul id="guidance-actions" class="mt-2 space-y-1.5 text-sm text-[#f4f7f5]"></ul>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-2xl border border-[#2d936c]/35 bg-[#123524]/60 p-4 lg:col-span-5">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-200">Evidence Checklist for Nepal Police</h4>
+            <ul id="guidance-evidence" class="mt-2.5 space-y-2 text-xs text-[#e3efe8]"></ul>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a href="#report-tracker" class="inline-flex flex-1 items-center justify-center rounded-xl bg-[#2d936c] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#247858]">
+              Use in Report Builder
+            </a>
+            <button type="button" onclick="openSosModal()" class="rounded-xl border border-red-400/50 bg-[#d62839]/25 px-3.5 py-2.5 text-xs font-bold text-red-100 hover:bg-[#d62839]/40">
+              SOS
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fake / Scam OTP Guard Simulator -->
+    <section id="otp-guard" class="glass-panel grid gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-7">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#d62839]">Step 2 &bull; Do Not Open Helper</span>
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Fake / Scam OTP Guard</h2>
+          <p class="mt-1 text-sm text-[#c7d5ce]">
+            Paste a suspicious SMS, OTP prompt, or bank/wallet warning below—or load a sample scam—to check for red flags before opening any link.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="loadSampleOtp('wallet')" class="rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#dce8e2] hover:bg-white/15">
+            Sample: Fake Wallet OTP
+          </button>
+          <button type="button" onclick="loadSampleOtp('bank')" class="rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#dce8e2] hover:bg-white/15">
+            Sample: Urgent Bank Freeze
+          </button>
+          <button type="button" onclick="loadSampleOtp('safe')" class="rounded-xl border border-[#2d936c]/40 bg-[#123524]/60 px-3 py-1.5 text-xs font-medium text-emerald-200 hover:bg-[#123524]">
+            Sample: Normal Auth OTP
+          </button>
+        </div>
+
+        <div>
+          <label for="otp-input" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#c7d5ce]">
+            Suspicious Message or OTP Text
+          </label>
+          <textarea
+            id="otp-input"
+            rows="4"
+            oninput="analyzeOtp()"
+            placeholder="Paste SMS/OTP message here (e.g., 'Your KYC expires in 2 hours. Share OTP 482910 at bit.ly/xyz...')"
+            class="w-full rounded-2xl border border-white/15 bg-[#09120e]/90 p-3.5 text-sm text-white placeholder-[#7f948a] focus:border-[#d62839] focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="analyzeOtp()" class="rounded-xl bg-[#d62839] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#b81f2e]">
+            Scan Message Risk
+          </button>
+          <button type="button" onclick="clearOtp()" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-[#c7d5ce] hover:bg-white/10">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div id="otp-result" class="flex flex-col justify-between rounded-2xl border border-red-400/35 bg-[#2b070d]/75 p-5 lg:col-span-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="otp-verdict-badge" class="rounded-full bg-[#d62839] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+              DO NOT OPEN / DO NOT SHARE
+            </span>
+            <span id="otp-score" class="text-xs font-bold text-red-200">Risk: High</span>
+          </div>
+          <h3 id="otp-verdict-title" class="text-lg font-bold text-white">Protect Your Account Before Clicking</h3>
+          <p id="otp-verdict-desc" class="text-sm text-[#f0d8dc]">
+            Legitimate banks, eSewa, Khalti, and Nepal Police will never ask you to read out an OTP or click a shortened link to prevent account suspension.
+          </p>
+          <ul id="otp-flags" class="space-y-1.5 text-xs text-red-100"></ul>
+        </div>
+        <div class="mt-4 rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-[#dce8e2]">
+          <strong class="text-emerald-300">Safe Action:</strong> Do not tap links, do not reply with the OTP, block the sender, and screenshot the SMS for Cyber Bureau reporting.
+        </div>
+      </div>
+    </section>
+
+    <!-- Nepal Police Cyber Bureau Report Builder & Local Status Tracker -->
+    <section id="report-tracker" class="space-y-6">
+      <div class="flex flex-col justify-between gap-2 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#2d936c]">Step 3 &bull; Report &amp; Track</span>
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Nepal Police Cyber Bureau Report Builder &amp; Tracker</h2>
+        </div>
+        <p class="max-w-xl text-xs text-[#c7d5ce]">
+          <strong>Demo Notice:</strong> The status tracker below is a local browser demo/draft tracker (stored in <code>localStorage</code>). Official live police case statuses require official registration numbers and direct follow-up with Nepal Police Cyber Bureau.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Complaint Form -->
+        <form id="report-form" onsubmit="submitReport(event)" class="glass-panel space-y-4 rounded-3xl p-6 lg:col-span-7">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="reporter-name" class="mb-1 block text-xs font-semibold text-[#c7d5ce]">Full Name *</label>
+              <input id="reporter-name" type="text" required placeholder="Your full name" class="w-full rounded-xl border border-white/15 bg-[#0a1410] px-3.5 py-2.5 text-sm text-white focus:border-[#2d936c] focus:outline-none" />
+            </div>
+            <div>
+              <label for="reporter-phone" class="mb-1 block text-xs font-semibold text-[#c7d5ce]">Phone / Contact *</label>
+              <input id="reporter-phone" type="tel" required placeholder="+977 98XXXXXXXX" class="w-full rounded-xl border border-white/15 bg-[#0a1410] px-3.5 py-2.5 text-sm text-white focus:border-[#2d936c] focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="report-type" class="mb-1 block text-xs font-semibold text-[#c7d5ce]">Incident Category *</label>
+              <select id="report-type" onchange="syncIncidentFromSelect()" class="w-full rounded-xl border border-white/15 bg-[#0a1410] px-3.5 py-2.5 text-sm text-white focus:border-[#2d936c] focus:outline-none"></select>
+            </div>
+            <div>
+              <label for="report-platform" class="mb-1 block text-xs font-semibold text-[#c7d5ce]">Platform / Service</label>
+              <input id="report-platform" type="text" placeholder="e.g., Facebook, TikTok, SMS, eSewa, Khalti" class="w-full rounded-xl border border-white/15 bg-[#0a1410] px-3.5 py-2.5 text-sm text-white focus:border-[#2d936c] focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Dedicated Sexual Offensive Content & Provider Trace Section -->
+          <div class="rounded-2xl border border-[#d62839]/45 bg-[#3a0a12]/65 p-4 space-y-3">
+            <label class="flex cursor-pointer items-start gap-3">
+              <input id="sexual-content-flag" type="checkbox" onchange="toggleProviderTrace()" class="mt-1 h-4 w-4 rounded accent-[#d62839]" />
+              <span class="text-sm font-semibold text-white">
+                Sexual Offensive Content / Non-Consensual Material — Document Original Provider &amp; Source Trace Evidence
+              </span>
+            </label>
+            <div id="provider-trace-box" class="hidden grid gap-3 pt-1 sm:grid-cols-2">
+              <div>
+                <label for="source-url" class="mb-1 block text-xs font-medium text-red-100">Exact Source URL / Post Link</label>
+                <input id="source-url" type="text" placeholder="https://..." class="w-full rounded-xl border border-red-300/30 bg-[#180508] px-3 py-2 text-xs text-white focus:outline-none" />
+              </div>
+              <div>
+                <label for="provider-notes" class="mb-1 block text-xs font-medium text-red-100">Host / ISP / Account Handle / Metadata</label>
+                <input id="provider-notes" type="text" placeholder="Uploader ID, mirror link, timestamps" class="w-full rounded-xl border border-red-300/30 bg-[#180508] px-3 py-2 text-xs text-white focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="report-summary" class="mb-1 block text-xs font-semibold text-[#c7d5ce]">Incident Summary &amp; Evidence Details *</label>
+            <textarea id="report-summary" rows="4" required placeholder="Describe what happened, dates/times, transaction IDs, URLs, and whether any OTP was shared..." class="w-full rounded-xl border border-white/15 bg-[#0a1410] p-3.5 text-sm text-white focus:border-[#2d936c] focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="rounded-xl bg-[#2d936c] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#237757]">
+              Save Draft &amp; Generate Reference ID
+            </button>
+            <button type="button" onclick="copyEmailDraft()" class="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
+              Copy Email Draft for Cyber Bureau
+            </button>
+            <button type="button" onclick="exportReportsJson()" class="rounded-xl border border-white/15 bg-transparent px-4 py-3 text-sm font-semibold text-[#c7d5ce] transition hover:bg-white/10">
+              Export JSON
+            </button>
+          </div>
+        </form>
+
+        <!-- Local Status Tracker -->
+        <div class="glass-panel flex flex-col justify-between rounded-3xl p-6 lg:col-span-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">Local Report Status Tracker</h3>
+                <p class="text-xs text-[#c7d5ce]">Demo states: Not Seen, Pending, Seen, Replied</p>
+              </div>
+              <span id="report-count" class="rounded-full border border-[#2d936c]/50 bg-[#123524] px-3 py-1 text-xs font-bold text-emerald-200">0</span>
+            </div>
+
+            <div id="tracker-list" class="max-h-[460px] space-y-3 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="mt-4 border-t border-white/10 pt-3 text-[11px] text-[#c7d5ce]">
+            For official filing, send your draft + ID/screenshots to <strong>cyberbureau@nepalpolice.gov.np</strong> or visit Bhotahity, Kathmandu.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts & Extensions -->
+    <section id="contacts" class="glass-panel rounded-3xl p-6 sm:p-8">
+      <h2 class="text-xl font-extrabold text-white sm:text-2xl">Nepal Police Cyber Bureau — Official Directory</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-white/10 bg-black/25 p-4">
+          <p class="text-xs font-semibold text-emerald-300">Location</p>
+          <p class="mt-1 text-sm font-bold text-white">Bhotahity, Kathmandu</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-black/25 p-4">
+          <p class="text-xs font-semibold text-emerald-300">Emergency</p>
+          <p class="mt-1 text-sm font-bold text-white">100 (Nepal Police)</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-black/25 p-4">
+          <p class="text-xs font-semibold text-emerald-300">24/7 Duty Officer</p>
+          <p class="mt-1 text-sm font-bold text-white">+977 9851286770</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-black/25 p-4">
+          <p class="text-xs font-semibold text-emerald-300">Hotline &amp; Extensions</p>
+          <p class="mt-1 text-sm font-bold text-white">01-5319044</p>
+          <p class="mt-1 text-[11px] text-[#c7d5ce]">100, 108, 109, 111, 112, 114</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SOS Emergency Dispatch Modal -->
+  <div id="sos-modal" role="dialog" aria-modal="true" aria-labelledby="sos-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-crimson w-full max-w-lg rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="rounded-full bg-[#d62839] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">Emergency SOS</span>
+          <h2 id="sos-title" class="mt-2 text-2xl font-extrabold text-white">Immediate Safety Dispatch</h2>
+        </div>
+        <button type="button" onclick="closeSosModal()" aria-label="Close SOS modal" class="rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20">
+          Close
+        </button>
+      </div>
+
+      <p class="mt-2 text-sm text-red-100">
+        If you are in immediate physical danger, call <strong>100</strong> right away. You can also capture optional location coordinates and copy an SOS brief for trusted contacts or Cyber Bureau duty officers.
+      </p>
+
+      <div class="mt-4 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <a href="tel:100" class="flex items-center justify-center rounded-2xl bg-[#d62839] px-4 py-3 text-sm font-extrabold text-white hover:bg-[#b81f2e]">
+            Call 100 (Police)
+          </a>
+          <a href="tel:+9779851286770" class="flex items-center justify-center rounded-2xl border border-[#2d936c] bg-[#123524] px-4 py-3 text-sm font-extrabold text-white hover:bg-[#194932]">
+            Call Duty Officer
+          </a>
+        </div>
+
+        <div>
+          <label for="sos-note" class="mb-1 block text-xs font-semibold text-red-100">Emergency Note / Trusted Contact</label>
+          <input id="sos-note" type="text" placeholder="e.g., Extortion threat on Instagram, need help" class="w-full rounded-xl border border-white/20 bg-black/40 px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="captureLocation()" class="rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20">
+            Capture Location (Optional)
+          </button>
+          <button type="button" onclick="copySosBrief()" class="rounded-xl bg-[#2d936c] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#237757]">
+            Copy SOS Alert Text
+          </button>
+        </div>
+
+        <p id="sos-coords" class="rounded-xl bg-black/35 p-3 text-xs text-red-100">
+          Location: Not captured yet.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INCIDENTS = [
+      {
+        id: 'fake-otp',
+        label: 'Fake Scam OTP / Smishing',
+        priority: 'CRITICAL — DO NOT SHARE',
+        summary: 'Fraudulent SMS, KYC renewal alerts, or callers asking you to read back an OTP for wallets or banks.',
+        actions: [
+          'Never share OTP codes or tap shortened links in SMS/WhatsApp/Viber.',
+          'Hang up immediately and call your bank or wallet provider using their official number.',
+          'Enable app lock and SIM PIN protection.'
+        ],
+        evidence: [
+          'Unedited screenshot showing sender number & timestamp',
+          'Exact OTP/SMS text and any URLs (do not visit)',
+          'Call log entry if a scammer phoned you'
+        ],
+        platform: 'SMS / Wallet / Bank'
+      },
+      {
+        id: 'financial-scam',
+        label: 'Financial Scam / Fraud',
+        priority: 'URGENT RESPONSE',
+        summary: 'Unauthorized eSewa/Khalti/bank transfers, fake job/investment offers, or QR payment fraud.',
+        actions: [
+          'Contact your bank or digital wallet immediately to request a freeze/hold.',
+          'Change PINs, passwords, and active sessions across devices.',
+          'Notify Nepal Police Cyber Bureau via extension 108 or email.'
+        ],
+        evidence: [
+          'Transaction IDs, amounts, and exact transfer timestamps',
+          'Recipient wallet/account details and chat transcripts',
+          'Copy of citizenship/ID for formal Cyber Bureau filing'
+        ],
+        platform: 'eSewa / Khalti / Bank'
+      },
+      {
+        id: 'hacked-id',
+        label: 'Hacked or Fake Social ID',
+        priority: 'HIGH PRIORITY',
+        summary: 'Account takeover or impersonation accounts messaging your contacts for money or favors.',
+        actions: [
+          'Use official account recovery and revoke unrecognized sessions.',
+          'Warn friends/family not to send money or click links from the account.',
+          'Use hotline extension 112 for hacked/fake ID guidance.'
+        ],
+        evidence: [
+          'Profile URLs of fake/impersonating accounts',
+          'Security alert emails showing takeover time',
+          'Screenshots of scam messages sent to contacts'
+        ],
+        platform: 'Facebook / Instagram / TikTok'
+      },
+      {
+        id: 'cyberbullying',
+        label: 'Cyberbullying & Harassment',
+        priority: 'SUPPORT & LEGAL',
+        summary: 'Targeted threats, stalking, coordinated pile-ons, or doxxing across digital platforms.',
+        actions: [
+          'Mute/block abusers after capturing evidence; set profiles to private.',
+          'Reach out to trusted family, counselors, or Nepal Police 100 if threatened.',
+          'Document repeated harassment for complaint registration.'
+        ],
+        evidence: [
+          'Full-screen captures with handles, dates, and URLs',
+          'List of threat messages or leaked personal details',
+          'Witness statements if applicable'
+        ],
+        platform: 'Social Media / Messaging'
+      },
+      {
+        id: 'sexual-content',
+        label: 'Sexual Offensive Content / Non-Consensual Material',
+        priority: 'SEVERE — PROVIDER TRACE',
+        summary: 'Non-consensual intimate imagery, sextortion, or sexually offensive uploads requiring rapid takedown and source tracing.',
+        actions: [
+          'Do not pay extortionists; preserve proof of demands and URLs.',
+          'Use platform NCII/CSAM takedown portals and report to Cyber Bureau immediately.',
+          'Enable the provider-trace section in the report builder below.'
+        ],
+        evidence: [
+          'Exact post/host URLs, account handles, and mirror links',
+          'Extortion messages, payment demands, and timestamps',
+          'Clear ID copy & formal request for ISP/IP/provider trace'
+        ],
+        platform: 'Web / Social / Messaging',
+        isSexualContent: true
+      },
+      {
+        id: 'other-offence',
+        label: 'Other Cyber Offence',
+        priority: 'STANDARD FILING',
+        summary: 'Malware infections, unauthorized access, defacement, or other violations under ETA 2063.',
+        actions: [
+          'Disconnect affected devices from Wi-Fi/mobile data.',
+          'Run reputable antimalware scans and rotate passwords from a clean device.',
+          'Prepare a chronological timeline for Cyber Bureau review.'
+        ],
+        evidence: [
+          'Error logs, suspicious file names, and IP/domain clues',
+          'Timeline of unusual account or system activity',
+          'Contact details and ID copy'
+        ],
+        platform: 'Web / Device / Email'
+      }
+    ];
+
+    const STORAGE_KEY = 'shieldnepal_reports_v1';
+    const STATUS_FLOW = ['Not Seen', 'Pending', 'Seen', 'Replied'];
+    let selectedIncidentId = INCIDENTS[0].id;
+    let sosCoordsText = 'Location: Not captured yet.';
+
+    function showToast(message, isAlert = false) {
+      const banner = document.getElementById('toast-banner');
+      const dot = document.getElementById('toast-dot');
+      const text = document.getElementById('toast-text');
+      text.textContent = message;
+      dot.className = `mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${isAlert ? 'bg-[#d62839]' : 'bg-[#2d936c]'}`;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
+    }
+
+    function renderIncidentOptions() {
+      const container = document.getElementById('incident-options');
+      const select = document.getElementById('report-type');
+      container.innerHTML = '';
+      select.innerHTML = '';
+
+      INCIDENTS.forEach((item) => {
+        const label = document.createElement('label');
+        label.className = 'incident-card cursor-pointer';
+        label.innerHTML = `
+          <input type="radio" name="incident" value="${item.id}" class="sr-only" ${item.id === selectedIncidentId ? 'checked' : ''} />
+          <div class="incident-surface flex h-full flex-col justify-between rounded-2xl border border-white/15 bg-black/25 p-4 transition hover:border-white/35">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">${item.priority}</span>
+              <p class="mt-1 text-sm font-bold text-white">${item.label}</p>
+            </div>
+            <p class="mt-2 text-xs text-[#c7d5ce]">${item.platform}</p>
+          </div>
+        `;
+        label.querySelector('input').addEventListener('change', () => selectIncident(item.id, true));
+        container.appendChild(label);
+
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.label;
+        select.appendChild(opt);
+      });
+    }
+
+    function selectIncident(id, syncForm = false) {
+      const item = INCIDENTS.find((i) => i.id === id) || INCIDENTS[0];
+      selectedIncidentId = item.id;
+
+      document.querySelectorAll('input[name="incident"]').forEach((el) => {
+        el.checked = el.value === item.id;
+      });
+
+      document.getElementById('guidance-badge').textContent = item.priority;
+      document.getElementById('guidance-title').textContent = item.label;
+      document.getElementById('guidance-summary').textContent = item.summary;
+      document.getElementById('guidance-actions').innerHTML = item.actions.map((a) => `<li>&bull; ${a}</li>`).join('');
+      document.getElementById('guidance-evidence').innerHTML = item.evidence.map((e) => `<li>&#10003; ${e}</li>`).join('');
+
+      if (syncForm) {
+        document.getElementById('report-type').value = item.id;
+        document.getElementById('report-platform').value = item.platform;
+        const flag = document.getElementById('sexual-content-flag');
+        flag.checked = Boolean(item.isSexualContent);
+        toggleProviderTrace();
+      }
+    }
+
+    function syncIncidentFromSelect() {
+      const val = document.getElementById('report-type').value;
+      selectIncident(val, false);
+      const item = INCIDENTS.find((i) => i.id === val);
+      const flag = document.getElementById('sexual-content-flag');
+      flag.checked = Boolean(item && item.isSexualContent);
+      toggleProviderTrace();
+    }
+
+    function toggleProviderTrace() {
+      const checked = document.getElementById('sexual-content-flag').checked;
+      document.getElementById('provider-trace-box').classList.toggle('hidden', !checked);
+    }
+
+    function loadSampleOtp(type) {
+      const input = document.getElementById('otp-input');
+      if (type === 'wallet') {
+        input.value = 'URGENT: Your eSewa/Khalti KYC expires in 1 hour. Verify OTP 749201 at http://bit.ly/np-kyc-fix or account will be blocked.';
+      } else if (type === 'bank') {
+        input.value = 'Nepal Bank Alert: Unusual login detected. Share OTP 918273 with support immediately to cancel transfer.';
+      } else {
+        input.value = 'Your Google verification code is 552190. Do not share this code with anyone.';
+      }
+      analyzeOtp();
+    }
+
+    function clearOtp() {
+      document.getElementById('otp-input').value = '';
+      analyzeOtp();
+    }
+
+    function analyzeOtp() {
+      const raw = document.getElementById('otp-input').value.trim();
+      const lower = raw.toLowerCase();
+      const box = document.getElementById('otp-result');
+      const badge = document.getElementById('otp-verdict-badge');
+      const scoreEl = document.getElementById('otp-score');
+      const title = document.getElementById('otp-verdict-title');
+      const desc = document.getElementById('otp-verdict-desc');
+      const flagsList = document.getElementById('otp-flags');
+
+      if (!raw) {
+        box.className = 'flex flex-col justify-between rounded-2xl border border-red-400/35 bg-[#2b070d]/75 p-5 lg:col-span-5';
+        badge.className = 'rounded-full bg-[#d62839] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white';
+        badge.textContent = 'DO NOT OPEN / DO NOT SHARE';
+        scoreEl.textContent = 'Risk: High Default';
+        title.textContent = 'Protect Your Account Before Clicking';
+        desc.textContent = 'Legitimate banks, eSewa, Khalti, and Nepal Police will never ask you to read out an OTP or click a shortened link to prevent account suspension.';
+        flagsList.innerHTML = '<li>&bull; Paste an SMS above to inspect specific scam indicators.</li>';
+        return;
+      }
+
+      const flags = [];
+      let score = 0;
+
+      if (/(urgent|immediately|expires|suspend|blocked|freeze|final notice|last chance)/i.test(lower)) {
+        score += 30;
+        flags.push('Urgency / fear pressure detected');
+      }
+      if (/(bit\.ly|tinyurl|t\.co|cutt\.ly|http:\/\/|https?:\/\/[^\s]*kyc|login|verify)/i.test(lower)) {
+        score += 35;
+        flags.push('Suspicious or shortened link detected');
+      }
+      if (/(share otp|send otp|provide otp|with support|call .*\d{7,}|otp.*\d{4,8})/i.test(lower)) {
+        score += 35;
+        flags.push('OTP / credential sharing lure detected');
+      }
+      if (/(kyc|lottery|prize|reward|refund|tax|customs)/i.test(lower)) {
+        score += 20;
+        flags.push('Common Nepali scam bait keyword (KYC/reward/fee)');
+      }
+
+      if (score >= 30) {
+        box.className = 'flex flex-col justify-between rounded-2xl border border-[#d62839] bg-[#3a0912]/90 p-5 lg:col-span-5';
+        badge.className = 'rounded-full bg-[#d62839] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white';
+        badge.textContent = 'DO NOT OPEN / DO NOT SHARE';
+        scoreEl.textContent = `Risk Score: ${Math.min(score, 100)}/100`;
+        title.textContent = 'High-Risk Scam / Smishing Indicators Found';
+        desc.textContent = 'Treat this message as hostile. Do not open links, reply, or share any OTP.';
+      } else {
+        box.className = 'flex flex-col justify-between rounded-2xl border border-[#2d936c] bg-[#103021]/90 p-5 lg:col-span-5';
+        badge.className = 'rounded-full bg-[#2d936c] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white';
+        badge.textContent = 'VERIFY CAREFULLY';
+        scoreEl.textContent = `Risk Score: ${score}/100`;
+        title.textContent = 'No Obvious Scam Link Detected — Still Never Share OTP';
+        desc.textContent = 'Even if a message looks normal, never hand over an OTP if you did not initiate the login yourself.';
+      }
+
+      flagsList.innerHTML = (flags.length ? flags : ['No obvious phishing URLs matched, but verify sender independently.'])
+        .map((f) => `<li>&bull; ${f}</li>`)
+        .join('');
+    }
+
+    function getReports() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveReports(reports) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+      } catch {
+        showToast('Unable to persist report in browser storage.', true);
+      }
+    }
+
+    function buildEmailDraft() {
+      const name = document.getElementById('reporter-name').value.trim() || '[Your Name]';
+      const phone = document.getElementById('reporter-phone').value.trim() || '[Your Phone]';
+      const typeId = document.getElementById('report-type').value;
+      const typeLabel = (INCIDENTS.find((i) => i.id === typeId) || INCIDENTS[0]).label;
+      const platform = document.getElementById('report-platform').value.trim() || '[Platform]';
+      const isSexual = document.getElementById('sexual-content-flag').checked;
+      const sourceUrl = document.getElementById('source-url').value.trim();
+      const providerNotes = document.getElementById('provider-notes').value.trim();
+      const summary = document.getElementById('report-summary').value.trim() || '[Incident details]';
+
+      return [
+        'To: cyberbureau@nepalpolice.gov.np',
+        `Subject: Cyber Incident Report - ${typeLabel} (${platform})`,
+        '',
+        `Reporter Name: ${name}`,
+        `Contact Phone: ${phone}`,
+        `Category: ${typeLabel}`,
+        `Platform: ${platform}`,
+        `Sexual Offensive / Provider Trace Requested: ${isSexual ? 'YES' : 'No'}`,
+        isSexual ? `Source URL: ${sourceUrl || 'N/A'}\nProvider/Host Notes: ${providerNotes || 'N/A'}` : '',
+        '',
+        'Summary:',
+        summary,
+        '',
+        'Note: Attached unedited screenshots, URLs, transaction proofs, and ID copy.'
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyEmailDraft() {
+      copyText(buildEmailDraft(), 'Copied email draft for cyberbureau@nepalpolice.gov.np');
+    }
+
+    function submitReport(e) {
+      e.preventDefault();
+      const typeId = document.getElementById('report-type').value;
+      const typeLabel = (INCIDENTS.find((i) => i.id === typeId) || INCIDENTS[0]).label;
+      const report = {
+        id: 'NP-CB-' + Math.floor(100000 + Math.random() * 900000),
+        name: document.getElementById('reporter-name').value.trim(),
+        phone: document.getElementById('reporter-phone').value.trim(),
+        typeLabel,
+        platform: document.getElementById('report-platform').value.trim() || 'Unspecified',
+        isSexualContent: document.getElementById('sexual-content-flag').checked,
+        sourceUrl: document.getElementById('source-url').value.trim(),
+        providerNotes: document.getElementById('provider-notes').value.trim(),
+        summary: document.getElementById('report-summary').value.trim(),
+        status: 'Not Seen',
+        createdAt: new Date().toLocaleString()
+      };
+
+      const reports = getReports();
+      reports.unshift(report);
+      saveReports(reports);
+      renderTracker();
+      showToast(`Saved local draft ${report.id} (Status: Not Seen).`);
+    }
+
+    function cycleStatus(id) {
+      const reports = getReports();
+      const target = reports.find((r) => r.id === id);
+      if (!target) return;
+      const idx = STATUS_FLOW.indexOf(target.status);
+      target.status = STATUS_FLOW[(idx + 1) % STATUS_FLOW.length];
+      saveReports(reports);
+      renderTracker();
+      showToast(`Demo status for ${id} updated to "${target.status}".`);
+    }
+
+    function deleteReport(id) {
+      const reports = getReports().filter((r) => r.id !== id);
+      saveReports(reports);
+      renderTracker();
+      showToast(`Removed draft ${id}.`);
+    }
+
+    function statusBadgeClass(status) {
+      switch (status) {
+        case 'Replied':
+          return 'bg-[#2d936c]/30 text-emerald-200 border-[#2d936c]/60';
+        case 'Seen':
+          return 'bg-sky-500/20 text-sky-200 border-sky-400/50';
+        case 'Pending':
+          return 'bg-amber-500/20 text-amber-200 border-amber-400/50';
+        default:
+          return 'bg-[#d62839]/25 text-red-200 border-[#d62839]/60';
+      }
+    }
+
+    function renderTracker() {
+      const reports = getReports();
+      const list = document.getElementById('tracker-list');
+      document.getElementById('report-count').textContent = String(reports.length);
+
+      if (!reports.length) {
+        list.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-white/15 p-6 text-center text-xs text-[#c7d5ce]">
+            No local drafts yet. Submit the form to generate a reference ID and test demo status transitions (Not Seen &rarr; Pending &rarr; Seen &rarr; Replied).
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = reports.map((r) => `
+        <div class="rounded-2xl border border-white/15 bg-black/30 p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-white">${r.id}</span>
+            <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${statusBadgeClass(r.status)}">
+              ${r.status}
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-emerald-200">${r.typeLabel} &bull; ${r.platform}</p>
+          ${r.isSexualContent ? '<p class="text-[11px] font-bold text-red-200">Provider Trace Requested</p>' : ''}
+          <p class="line-clamp-2 text-xs text-[#c7d5ce]">${r.summary}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#9fb3a9]">
+            <span>${r.createdAt}</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="cycleStatus('${r.id}')" class="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-semibold text-white hover:bg-white/20">
+                Cycle Status
+              </button>
+              <button type="button" onclick="deleteReport('${r.id}')" class="rounded-lg border border-red-400/30 bg-red-950/50 px-2.5 py-1 font-semibold text-red-200 hover:bg-red-900/60">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function exportReportsJson() {
+      const data = JSON.stringify(getReports(), null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'shieldnepal-draft-reports.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported local draft reports as JSON.');
+    }
+
+    function openSosModal() {
+      const modal = document.getElementById('sos-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSosModal() {
+      const modal = document.getElementById('sos-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function captureLocation() {
+      if (!navigator.geolocation) {
+        sosCoordsText = 'Location: Geolocation not supported by this browser.';
+        document.getElementById('sos-coords').textContent = sosCoordsText;
+        return;
+      }
+      document.getElementById('sos-coords').textContent = 'Requesting GPS coordinates...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          sosCoordsText = `Location: ${latitude.toFixed(5)}, ${longitude.toFixed(5)} (Nepal)`;
+          document.getElementById('sos-coords').textContent = sosCoordsText;
+          showToast('Captured optional SOS coordinates.');
+        },
+        () => {
+          sosCoordsText = 'Location: Permission denied or unavailable.';
+          document.getElementById('sos-coords').textContent = sosCoordsText;
+          showToast('Location permission not granted.', true);
+        }
+      );
+    }
+
+    function copySosBrief() {
+      const note = document.getElementById('sos-note').value.trim() || 'Urgent cyber/safety assistance needed.';
+      const brief = [
+        'SHIELDNEPAL SOS ALERT',
+        `Note: ${note}`,
+        sosCoordsText,
+        'Nepal Police Emergency: 100 | Cyber Bureau 24/7 Duty: +977 9851286770'
+      ].join('\n');
+      copyText(brief, 'Copied SOS alert brief.');
+    }
+
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
+      } else {
+        fallbackCopy(text, toastMsg);
+      }
+    }
+
+    function fallbackCopy(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg);
+      } catch {
+        showToast('Copy failed; please copy manually.', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderIncidentOptions();
+      selectIncident(selectedIncidentId, true);
+      analyzeOtp();
+      renderTracker();
+    });
+  </script>
+</body>
+</html>
